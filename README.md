@@ -4,8 +4,9 @@
 게임 본문은 `app/src/main/assets/index.html` 에 그대로 들어 있고, 앱은 그 파일을 전체 화면으로 띄웁니다.
 APK 빌드는 GitHub Actions(`.github/workflows/build-apk.yml`)가 합니다.
 
-> **현재 상태 (2026-12-03)**
-> - JDK 17 + Android SDK 35 + Gradle 8.10.2 환경에서 `assembleDebug` **실제 빌드 성공**. APK 7.4MB, Android Debug 키로 서명되어 폰에 바로 설치 가능.
+> **현재 상태 (2026-12-04 · v1.6)**
+> - 게임 본문(`assets/index.html`)을 v1.6 프로토타입으로 교체: 부적 보유 10개 상한 · 일일보상 오전 8시 리셋 · 상단 확률 네이비 강조 · 만든이 화면 튤립씨.
+> - JDK 17 + Android SDK 35 + Gradle 8.10.2 환경에서 `assembleDebug` **실제 빌드 성공**. APK 7.4MB(7,777,817B), Android Debug 키로 서명(이전 1.5.0 과 동일 인증서 SHA-256 `163cb99f…93f5`)되어 폰에 덮어 설치 가능.
 > - 빌드된 APK 사본: `tulip-grow-game/튤립키우기.apk`
 > - 소스는 `https://github.com/LumpSketch/-` 의 `main` 브랜치에 올라가 있음.
 > - `.github/workflows/build-apk.yml` 은 완성되어 있지만, Pickle GitHub App 에 `workflows` 권한이 없어 아직 저장소에 올리지 못했음(파일은 이 폴더에 그대로 있음). 권한(**Workflows: Read and write**)을 주거나 GitHub 웹에서 직접 파일을 추가하면, push 즉시 빌드가 돌아 artifact 로 APK 가 올라온다.
@@ -16,7 +17,7 @@ APK 빌드는 GitHub Actions(`.github/workflows/build-apk.yml`)가 합니다.
 | --- | --- |
 | 앱 이름 | 튤립키우기 |
 | 패키지명 | `com.lumpsketch.tulipgrow` |
-| 버전 | versionCode `1` / versionName `1.5.0` |
+| 버전 | versionCode `2` / versionName `1.6.0` |
 | minSdk | 24 (Android 7.0) |
 | targetSdk / compileSdk | 35 / 35 (Android 15) |
 | AGP / Gradle / JDK | 8.7.3 / 8.10.2 / 17 |
