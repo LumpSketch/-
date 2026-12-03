@@ -4,8 +4,11 @@
 게임 본문은 `app/src/main/assets/index.html` 에 그대로 들어 있고, 앱은 그 파일을 전체 화면으로 띄웁니다.
 APK 빌드는 GitHub Actions(`.github/workflows/build-apk.yml`)가 합니다.
 
-> **현재 상태 (2026-12-03)**: GitHub 연결 전이라 `push` 는 하지 않았습니다. 프로젝트 파일과 아이콘, 빌드 워크플로우까지 로컬에서 준비·검증해 두었고, 저장소에 올리면 Actions 가 바로 `app-debug.apk` 를 만듭니다.
-> 이 작업 환경에는 JDK/Android SDK 가 없어 `assembleDebug` 자체는 아직 돌려 보지 못했습니다. (문법·리소스·설정은 `tools/check_project.py` 로 점검)
+> **현재 상태 (2026-12-03)**
+> - JDK 17 + Android SDK 35 + Gradle 8.10.2 환경에서 `assembleDebug` **실제 빌드 성공**. APK 7.4MB, Android Debug 키로 서명되어 폰에 바로 설치 가능.
+> - 빌드된 APK 사본: `tulip-grow-game/튤립키우기.apk`
+> - 소스는 `https://github.com/LumpSketch/-` 의 `main` 브랜치에 올라가 있음.
+> - `.github/workflows/build-apk.yml` 은 완성되어 있지만, Pickle GitHub App 에 `workflows` 권한이 없어 아직 저장소에 올리지 못했음(파일은 이 폴더에 그대로 있음). 권한(**Workflows: Read and write**)을 주거나 GitHub 웹에서 직접 파일을 추가하면, push 즉시 빌드가 돌아 artifact 로 APK 가 올라온다.
 
 ## 앱 정보
 
@@ -53,6 +56,8 @@ android-app/
 - 백그라운드 전환 시 `WebView.onPause()` (타이머/배터리 절약)
 
 ## 빌드 (GitHub Actions)
+
+> 워크플로우 파일을 올릴 권한이 아직 없어(위 현재 상태 참고) CI 는 준비만 된 상태입니다. 권한이 열리면 아래 순서가 그대로 동작합니다.
 
 1. 이 폴더를 저장소에 올린다. **저장소 루트가 `android-app` 인 구성**을 기준으로 워크플로우가 작성되어 있다.
    저장소 안 하위 폴더로 올릴 때는 `.github/workflows/build-apk.yml` 을 저장소 루트 `.github/` 로 옮기고 `APP_DIR` 값만 그 경로로 바꾼다.
