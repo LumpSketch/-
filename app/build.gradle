@@ -1,0 +1,42 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.lumpsketch.tulipgrow'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.lumpsketch.tulipgrow"
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName "1.5.0"
+    }
+
+    buildTypes {
+        // debug APK 는 러너가 만든 debug keystore 로 서명되어 폰에 바로 설치할 수 있다.
+        release {
+            minifyEnabled false
+            shrinkResources false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    // assets/index.html 은 5MB 단일 HTML 이라 aapt 기본 압축을 그대로 둔다 (APK 크기 절감).
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+
+    // Kotlin 표준 라이브러리 버전 정렬.
+    // appcompat 이 끌고 오는 kotlinx-coroutines 1.6.4 가 kotlin-stdlib-jdk7/jdk8 1.6.21 을 함께 넣는데,
+    // kotlin-stdlib 은 1.8.22 로 올라가 있어 두 버전의 클래스가 겹친다 (Duplicate class ... dex 병합 실패).
+    // BOM 으로 jdk7/jdk8 도 1.8.22 에 맞춘다 (1.8 부터는 stdlib 에 통합되어 빈 shim 이다).
+    implementation platform('org.jetbrains.kotlin:kotlin-bom:1.8.22')
+}

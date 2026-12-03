@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 게임 톤: 크림 배경 / 짙은 갈색 잉크 -->
+    <color name="tulip_cream">#F4EBDA</color>
+    <color name="tulip_ink">#3A281E</color>
+    <color name="tulip_icon_bg">#12301E</color>
+</resources>

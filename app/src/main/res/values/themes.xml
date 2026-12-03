@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.TulipGrow" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">@color/tulip_ink</item>
+        <item name="colorPrimaryDark">@color/tulip_cream</item>
+        <item name="colorAccent">@color/tulip_ink</item>
+        <item name="android:windowBackground">@color/tulip_cream</item>
+        <item name="android:statusBarColor">@color/tulip_cream</item>
+        <item name="android:navigationBarColor">@color/tulip_cream</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:textColorPrimary">@color/tulip_ink</item>
+    </style>
+
+</resources>

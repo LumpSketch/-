@@ -1,0 +1,28 @@
+# Gradle / Android Studio
+.gradle/
+build/
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+*.iml
+.idea/
+
+# 산출물 (APK 는 GitHub Actions artifact 로 받는다)
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# 서명 키 (release keystore 는 절대 커밋하지 않는다)
+*.jks
+*.keystore
+!debug.keystore
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Python (tools)
+__pycache__/
+*.pyc
